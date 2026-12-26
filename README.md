@@ -4,6 +4,7 @@
 > Zero-dependency Python CLI, GitHub Action, SARIF Code Scanning reporter, and Agent Skill for native SwiftUI iOS apps.
 
 [![CI](https://github.com/tj-nova-ltd/swiftui-ship-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/tj-nova-ltd/swiftui-ship-gate/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/swiftui-ship-gate.svg)](https://pypi.org/project/swiftui-ship-gate/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-2563eb.svg)](https://www.python.org/)
 
@@ -37,7 +38,7 @@ Waiting 30 minutes for an Xcode Archive + App Store Connect upload only to get b
 ## Quick Start
 
 ```bash
-pip install git+https://github.com/tj-nova-ltd/swiftui-ship-gate.git
+pip install swiftui-ship-gate
 
 # Run against your iOS project root
 swiftui-ship-gate ./MySwiftUIApp
