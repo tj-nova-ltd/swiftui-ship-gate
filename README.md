@@ -1,3 +1,5 @@
+<p align="center"><img src="./assets/banner.png" alt="swiftui-ship-gate banner" width="100%" /></p>
+
 # swiftui-ship-gate
 
 > **Catch App Store rejections in 2 seconds before `xcodebuild archive`.**  
