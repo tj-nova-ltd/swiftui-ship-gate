@@ -1,0 +1,36 @@
+name: "SwiftUI Ship Gate"
+description: "Pre-submission static analyzer for native SwiftUI iOS apps (ITMS-90717 AppIcon alpha check, StoreKit 2, Guideline 5.1.1(v), Dynamic Island safe area, secrets)."
+author: "TJ NOVA LTD"
+inputs:
+  path:
+    description: "Path to iOS SwiftUI project root"
+    required: false
+    default: "."
+  format:
+    description: "Output format: text, json, or sarif"
+    required: false
+    default: "text"
+  strict:
+    description: "Fail on warnings as well as errors (true/false)"
+    required: false
+    default: "false"
+  sarif-file:
+    description: "Optional file path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run swiftui-ship-gate
+      shell: bash
+      run: |
+        STRICT_FLAG=""
+        if [ "${{ inputs.strict }}" = "true" ]; then STRICT_FLAG="--strict"; fi
+        if [ -n "${{ inputs.sarif-file }}" ]; then
+          PYTHONPATH="${{ github.action_path }}/src" python -m swiftui_ship_gate "${{ inputs.path }}" --format sarif $STRICT_FLAG > "${{ inputs.sarif-file }}"
+        else
+          PYTHONPATH="${{ github.action_path }}/src" python -m swiftui_ship_gate "${{ inputs.path }}" --format "${{ inputs.format }}" $STRICT_FLAG
+        fi

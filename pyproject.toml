@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swiftui-ship-gate"
+version = "0.1.0"
+description = "Zero-dependency pre-submission static analyzer for native SwiftUI iOS apps: catches ITMS-90717 alpha AppIcons, StoreKit 2 omissions, Guideline 5.1.1(v) Delete Account gaps, Dynamic Island clipping, and hardcoded secrets before Xcode archive."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "TJ NOVA LTD", email = "info@tjnovaltd.com" }]
+keywords = ["swiftui", "ios", "app-store", "app-review", "linter", "static-analysis", "sarif", "xcode"]
+
+[project.scripts]
+swiftui-ship-gate = "swiftui_ship_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
